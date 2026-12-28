@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tendencias 2027 · Las 4 fuerzas · Distilled Innovation</title>
+<link rel="icon" type="image/png" href="assets/brand/favicon.png">
+<meta name="description" content="Reporte de tendencias de Distilled Innovation: análisis de 2026 y proyección 2027 a partir de cuatro macrofuerzas, de lo global a América Latina y Colombia, con rutas de crecimiento para empresarios y PyMEs.">
+<meta property="og:title" content="Tendencias 2027 · Las 4 fuerzas · Distilled Innovation">
+<meta property="og:description" content="De lo global a Colombia: 17 tendencias, escenarios y rutas de crecimiento para 2027.">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.170.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="menu-btn" id="menu-btn" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  <span class="tb-title">Tendencias 2027</span>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button data-lang="es" class="on">ES</button><button data-lang="en">EN</button>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<div class="lang-float"><a class="pdf-chip" href="#descargar" title="PDF">PDF ⬇</a><div class="lang" role="group" aria-label="Idioma / Language"><button data-lang="es" class="on">ES</button><button data-lang="en">EN</button></div></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><img src="assets/brand/monogram-white.png" alt="Distilled Innovation"><div><b>Tendencias 2027</b><small data-i18n="brandSub">Las 4 fuerzas · Distilled Innovation</small></div></div>
+  <div class="progress"><div class="track"><div class="fill" id="pfill"></div></div></div>
+  <nav id="nav">
+    <a href="#inicio" data-i18n="navHome">Inicio</a>
+    <a href="#resumen" data-i18n="navSummary">Resumen ejecutivo</a>
+    <a href="#brujula" data-i18n="navCompass">Brújula VUCA · BANI</a>
+    <a href="#metodo" data-i18n="navMethod">Cómo leer este reporte</a>
+    <a href="#constelacion" data-i18n="navConst">Constelación 3D</a>
+    <div class="sep" data-i18n="navForces">Las 4 fuerzas</div>
+    <a href="#f1"><i class="sd" style="--c:#00FFCC"></i><span data-i18n="f1">1 · Tendencias globales</span></a>
+    <a href="#f2"><i class="sd" style="--c:#469DE6"></i><span data-i18n="f2">2 · Fuerzas del mercado</span></a>
+    <a href="#f3"><i class="sd" style="--c:#FECB28"></i><span data-i18n="f3">3 · Macro y geopolítica</span></a>
+    <a href="#f4"><i class="sd" style="--c:#BCF8FF"></i><span data-i18n="f4">4 · Fuerzas industriales</span></a>
+    <div class="sep" data-i18n="navZoom">Del mundo a Colombia</div>
+    <a href="#geo" data-i18n="navGeo">Dónde son más fuertes</a>
+    <a href="#colombia" data-i18n="navCol">Zoom Colombia</a>
+    <a href="#escenarios" data-i18n="navScen">Escenarios 2027</a>
+    <div class="sep" data-i18n="navAct">Actuar</div>
+    <a href="#rutas" data-i18n="navRoutes">Rutas de crecimiento</a>
+    <a href="#casos" data-i18n="navCases">Casos Distilled 2026</a>
+    <a href="#prompts" data-i18n="navPrompts">Tu estrategia con IA</a>
+    <a href="#pymes" data-i18n="navSme">Guía para PyMEs</a>
+    <a href="#senales" data-i18n="navSignals">Señales a vigilar</a>
+    <a href="#fuentes" data-i18n="navSources">Fuentes y método</a>
+  </nav>
+  <div class="foot">distilledinnovation.co</div>
+</aside>
+
+<main>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <canvas id="scene-hero" aria-hidden="true"></canvas>
+  <div class="logo"><img src="assets/brand/logo-white.png" alt="Distilled Innovation®"></div>
+  <div class="content">
+    <span class="eyebrow" data-i18n="heroEyebrow">Reporte de tendencias · Análisis 2026 → Proyección 2027</span>
+    <h1><span class="underline" data-i18n="heroT1">Las 4 fuerzas</span><br><span data-i18n="heroT2">que definen</span> <span class="mint">2027</span></h1>
+    <p class="hero-lead" data-i18n="heroLead">El mundo cerrará 2027 bajo una <b>globalización selectiva</b>, volatilidad geopolítica y un consumidor ultra-racional que exige <b>confianza verificable</b>. Este reporte va de lo global a América Latina y Colombia, y termina en rutas concretas de crecimiento para empresarios, líderes y PyMEs.</p>
+    <div class="cta">
+      <a class="btn yellow" href="#resumen" data-i18n="heroCta1">Leer el resumen →</a>
+      <a class="btn ghost" href="#rutas" data-i18n="heroCta2">Ir a las rutas de crecimiento</a>
+    </div>
+    <div class="stats">
+      <div><b>4</b><span data-i18n="st1">macrofuerzas</span></div>
+      <div><b id="n-trends">17</b><span data-i18n="st2">tendencias</span></div>
+      <div><b>3</b><span data-i18n="st3">escenarios</span></div>
+      <div><b>6</b><span data-i18n="st4">rutas de crecimiento</span></div>
+      <div><b id="n-sources">0</b><span data-i18n="st5">fuentes citadas</span></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C240,110 480,10 720,60 C960,110 1200,10 1440,60 L1440,120 L0,120 Z" fill="#BCF8FF" opacity=".35"/><path d="M0,80 C240,30 480,120 720,80 C960,30 1200,120 1440,80 L1440,120 L0,120 Z" fill="#fff"/></svg>
+</header>
+
+<!-- RESUMEN -->
+<section class="sec" id="resumen">
+<div class="wrap">
+  <span class="eyebrow" data-i18n="sumEyebrow">Resumen ejecutivo</span>
+  <h2 data-i18n="sumTitle">Cómo termina el mundo en 2027</h2>
+  <p class="lead" data-i18n="sumLead">La certeza se volvió el recurso más escaso. Los mercados crecen poco, el dinero es caro y la energía es un arma geopolítica. Ganarán las organizaciones que <b>prueben lo que prometen</b>, se vuelvan <b>legibles para las máquinas</b> y <b>blinden su margen con agilidad</b>.</p>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid g4 forces-cards" id="force-cards"></div>
+  <div class="thesis">
+    <div class="thesis-q" data-i18n="sumQ">"2027 no premiará al más grande ni al más barato, sino al más confiable y al más ágil."</div>
+    <div class="thesis-b">— Distilled Innovation</div>
+  </div>
+</div>
+</section>
+
+<!-- BRÚJULA -->
+<section class="sec gray" id="brujula">
+<div class="wrap">
+  <span class="eyebrow" data-i18n="cpEyebrow">Mapa de navegación</span>
+  <h2 data-i18n="cpTitle">Una brújula para un mundo VUCA y BANI</h2>
+  <p class="lead" data-i18n="cpLead">La ansiedad crece cuando todo parece fuera de control. No lo está. Para cada rasgo del entorno hay un antídoto práctico. <b>VUCA</b> (volátil, incierto, complejo, ambiguo) describe el cambio; <b>BANI</b> (frágil, ansioso, no lineal, incomprensible) describe cómo se siente. Elige un lente.</p>
+  <div class="compass-tabs" id="compass-tabs"><button data-k="vuca" class="on">VUCA → VUCA Prime</button><button data-k="bani">BANI → <span data-i18n="cpResp">Respuestas humanas</span></button></div>
+  <div class="compass" id="compass"></div>
+  <p class="note" id="compass-src"></p>
+  <div class="control">
+    <div class="rings" id="rings">
+      <div class="rg no" data-k="no"><span data-i18n="rgNo">No controlas</span></div>
+      <div class="rg inf" data-k="inf"><span data-i18n="rgInf">Influyes</span></div>
+      <div class="rg yes on" data-k="yes"><span data-i18n="rgYes">Controlas</span></div>
+    </div>
+    <div class="ctrl-list" id="ctrl-list"></div>
+  </div>
+</div>
+</section>
+
+<!-- MÉTODO -->
+<section class="sec" id="metodo">
+<div class="wrap">
+  <span class="eyebrow" data-i18n="metEyebrow">Cómo leer este reporte</span>
+  <h2 data-i18n="metTitle">De lo macro a lo micro</h2>
+  <p class="lead" data-i18n="metLead">Cuatro fuerzas, de la más amplia a la más cercana a tu negocio. Cada tendencia se lee en tres niveles (mundo, América Latina, Colombia) y sigue la misma anatomía.</p>
+  <div class="funnel" id="funnel"></div>
+  <h3 class="mt" data-i18n="metAnat">Anatomía de cada tendencia</h3>
+  <div class="anatomy">
+    <div><span>1</span><b data-i18n="tab1">Concepto</b><small data-i18n="anat1">Qué es y cómo se manifiesta en cada nivel</small></div>
+    <div><span>2</span><b data-i18n="tab2">Impacto</b><small data-i18n="anat2">Cómo afecta, positiva y negativamente</small></div>
+    <div><span>3</span><b data-i18n="tab3">Cómo navegarla</b><small data-i18n="anat3">Aprovechar la oportunidad o mitigar el riesgo</small></div>
+    <div><span>4</span><b data-i18n="tab4">Ejemplos reales</b><small data-i18n="anat4">Casos concretos, priorizando LatAm y Colombia</small></div>
+    <div><span>5</span><b data-i18n="tab5">Dónde es más fuerte</b><small data-i18n="anat5">Intensidad geográfica de 1 a 5</small></div>
+  </div>
+  <p class="note" data-i18n="metNote">Los puntajes (impacto, urgencia, madurez e intensidad geográfica, de 1 a 5) son el <b>Índice Distilled</b>: un juicio experto construido a partir de las fuentes citadas, no una medición estadística.</p>
+</div>
+</section>
+
+<!-- CONSTELACIÓN 3D -->
+<section class="sec dark" id="constelacion">
+<div class="circles"><i></i><i></i></div>
+<div class="wrap">
+  <span class="eyebrow light" data-i18n="conEyebrow">Visualización 3D</span>
+  <h2 class="light" data-i18n="conTitle">La constelación de tendencias 2027</h2>
+  <p class="lead light" data-i18n="conLead">Cada esfera es una tendencia, ubicada por <b>impacto</b> (ancho), <b>urgencia</b> (alto) y <b>madurez</b> (profundidad). Arrastra para girar, usa la rueda para acercar y haz clic en una esfera para ir a su análisis.</p>
+  <div class="const-wrap">
+    <div class="stage tall" id="const-stage"><canvas id="scene-const"></canvas><div class="tip" id="const-tip"></div></div>
+    <div class="const-legend" id="const-legend"></div>
+  </div>
+</div>
+</section>
+
+<!-- FUERZAS -->
+<div id="forces"></div>
+
+<!-- GEO -->
+<section class="sec" id="geo">
+<div class="wrap">
+  <span class="eyebrow" data-i18n="geoEyebrow">Mapa de intensidad</span>
+  <h2 data-i18n="geoTitle">Dónde es más fuerte cada tendencia</h2>
+  <p class="lead" data-i18n="geoLead">Elige una tendencia en la tabla y el globo muestra su intensidad por región. Las columnas más altas indican dónde la tendencia ya está moldeando el mercado.</p>
+  <div class="geo-grid">
+    <div class="stage globe" id="globe-stage"><canvas id="scene-globe"></canvas><div class="globe-labels" id="globe-labels"></div><div class="globe-title" id="globe-title"></div></div>
+    <div class="heat-wrap"><table class="heat" id="heat"></table><p class="note" data-i18n="geoNote">1 = señal débil · 5 = tendencia dominante. Índice Distilled.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- COLOMBIA -->
+<section class="sec gray" id="colombia">
+<div class="wrap">
+  <span class="eyebrow" data-i18n="colEyebrow">Zoom Colombia</span>
+  <h2 data-i18n="colTitle">Colombia llega a 2027 a media marcha</h2>
+  <p class="lead" data-i18n="colLead">Crecimiento cercano al 2%, inflación que cede despacio, tasas en 12,5%, un ajuste fiscal profundo y El Niño en su punto crítico. A la vez: remesas récord, pagos instantáneos masivos y una economía de experiencias que crece.</p>
+  <div class="grid g2 charts">
+    <div class="chart-card"><h4 data-i18n="chGrowth">Crecimiento del PIB 2026 → 2027 (%)</h4><div class="seg" id="growth-seg"><button data-src="imf" class="on">FMI</button><button data-src="cepal">CEPAL</button></div><div class="cv"><canvas id="ch-growth"></canvas></div><small class="src" id="growth-src"></small></div>
+    <div class="chart-card"><h4 data-i18n="chRates">Dinero caro: tasas e inflación (%)</h4><div class="cv"><canvas id="ch-rates"></canvas></div><small class="src">Fed · Banco de la República · DANE (dic. 2026)</small></div>
+    <div class="chart-card"><h4 data-i18n="chFx">Divisas de Colombia en 2025 (US$ millones)</h4><div class="cv"><canvas id="ch-fx"></canvas></div><small class="src">Banco de la República · DANE</small></div>
+    <div class="chart-card"><h4 data-i18n="chBreb">Bre-B: transacciones acumuladas (millones)</h4><div class="cv"><canvas id="ch-breb"></canvas></div><small class="src">Banco de la República</small></div>
+    <div class="chart-card"><h4 data-i18n="chAi">Adopción de IA en Colombia (% de empresas)</h4><div class="cv"><canvas id="ch-ai"></canvas></div><small class="src">Strand Partners / AWS (jul. 2026)</small></div>
+    <div class="chart-card"><h4 data-i18n="chFmcg">Consumo masivo en LatAm 2026: gasto vs. volumen (%)</h4><div class="cv"><canvas id="ch-fmcg"></canvas></div><small class="src">Worldpanel by Numerator</small></div>
+  </div>
+  <div class="col-facts" id="col-facts"></div>
+</div>
+</section>
+
+<!-- ESCENARIOS -->
+<section class="sec dark" id="escenarios">
+<div class="circles"><i></i><i></i></div>
+<div class="wrap">
+  <span class="eyebrow light" data-i18n="scEyebrow">Escenarios 2027</span>
+  <h2 class="light" data-i18n="scTitle">Tres futuros posibles para Colombia</h2>
+  <p class="lead light" data-i18n="scLead">Planear sobre un solo pronóstico es el error más caro de 2027. Elige un escenario para ver sus variables clave. Las probabilidades son juicio Distilled.</p>
+  <div class="scen-tabs" id="scen-tabs"></div>
+  <div class="scen-body" id="scen-body"></div>
+  <div class="grid g2 mt">
+    <div class="chart-card dark-card"><h4 data-i18n="chBrent">Brent: el rango de pronósticos (US$/barril)</h4><div class="cv"><canvas id="ch-brent"></canvas></div><small class="src">Banco Mundial · EIA · Fitch · Vanda Insights</small></div>
+    <div class="chart-card dark-card"><h4 data-i18n="chScen">Probabilidad de cada escenario (%)</h4><div class="cv"><canvas id="ch-scen"></canvas></div><small class="src" data-i18n="distJudg">Juicio Distilled</small></div>
+  </div>
+</div>
+</section>
+
+<!-- RUTAS -->
+<section class="sec" id="rutas">
+<div class="wrap">
+  <span class="eyebrow" data-i18n="rtEyebrow">Recomendaciones 2027</span>
+  <h2 data-i18n="rtTitle">Seis rutas de crecimiento</h2>
+  <p class="lead" data-i18n="rtLead">Cada ruta nace de varias tendencias. El mapa cruza qué tan atractiva es la oportunidad con qué tan fácil es para una PyME empezar; el tamaño de la burbuja es la urgencia.</p>
+  <div class="routes-grid">
+    <div class="chart-card"><h4 data-i18n="chOpp">Mapa de oportunidades</h4><div class="cv tall"><canvas id="ch-opp"></canvas></div></div>
+    <div class="routes" id="routes"></div>
+  </div>
+  <div class="diag" id="diag">
+    <div class="circles"><i></i></div>
+    <h3 data-i18n="dgTitle">Diagnóstico de 2 minutos: ¿por qué ruta empiezo?</h3>
+    <p data-i18n="dgLead">Responde con honestidad. Te mostramos tus tres rutas prioritarias y el primer paso de cada una.</p>
+    <div id="dq"></div>
+    <div class="diag-out" id="diag-out"></div>
+  </div>
+</div>
+</section>
+
+<!-- CASOS DISTILLED -->
+<section class="sec dark" id="casos">
+<div class="circles"><i></i><i></i></div>
+<div class="wrap">
+  <span class="eyebrow light" data-i18n="dcEyebrow">Casos Distilled 2026</span>
+  <h2 class="light" data-i18n="dcTitle">Así preparamos a las empresas para lo que viene</h2>
+  <p class="lead light" data-i18n="dcLead">Las tendencias solo crean valor cuando se convierten en capacidades. Estos son programas que Distilled Innovation diseñó y ejecutó en 2026, conectados con las tendencias y rutas de este reporte.</p>
+  <div class="dcases" id="dcases"></div>
+</div>
+</section>
+
+<!-- PROMPTS -->
+<section class="sec gray" id="prompts">
+<div class="wrap">
+  <span class="eyebrow" data-i18n="prEyebrow">Sistema de prompts</span>
+  <h2 data-i18n="prTitle">Tu estrategia 2027 con IA, en cinco pasos</h2>
+  <p class="lead" data-i18n="prLead">Convierte este reporte en tu plan. Cuéntanos de tu empresa, elige las tendencias que más te tocan y copia los prompts: ya llevan dentro los datos, escenarios y fuentes del reporte. La IA te hará preguntas hasta llegar a tus focos y a un plan de acción concreto.</p>
+  <div class="pr-grid">
+    <div class="pr-left">
+      <div class="pr-box"><h4 data-i18n="prCtx">1 · Tu contexto</h4><div class="pr-ctx" id="pr-ctx"></div></div>
+      <div class="pr-box"><h4 id="pr-pick-h"></h4><div class="pr-pick" id="pr-pick"></div></div>
+      <div class="pr-how" id="pr-how"></div>
+    </div>
+    <div class="pr-right">
+      <div class="pr-master" id="pr-master"></div>
+      <div class="pr-stepper" id="pr-stepper"></div>
+      <div class="pr-card" id="pr-card"></div>
+      <div class="pr-foot" id="pr-foot"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PYMES -->
+<section class="sec" id="pymes">
+<div class="wrap">
+  <span class="eyebrow" data-i18n="smEyebrow">Guía para PyMEs</span>
+  <h2 data-i18n="smTitle">Tu plan 30 · 60 · 90 para 2027</h2>
+  <p class="lead" data-i18n="smLead">Marca lo que ya hiciste. Tu avance se guarda en este navegador.</p>
+  <div class="grid g3" id="plan"></div>
+  <h3 class="mt" data-i18n="smPorter">Las cinco fuerzas de tu industria: 2025 vs. 2027</h3>
+  <div class="grid g2">
+    <div class="chart-card"><div class="cv tall"><canvas id="ch-porter"></canvas></div><small class="src" data-i18n="distJudg">Juicio Distilled</small></div>
+    <div class="porter-read" data-i18n="porterRead"><p>Las cinco fuerzas se endurecen al mismo tiempo. Lo nuevo no es que haya más competencia, sino <b>de dónde viene</b>:</p><ul><li><b>Proveedores:</b> el clima y la trazabilidad les dan poder.</li><li><b>Sustitutos:</b> las marcas propias y los agentes de IA reemplazan marcas sin diferenciación.</li><li><b>Nuevos entrantes:</b> estable en conjunto. El capital caro frena a los intensivos en activos y las plataformas abren paso a los digitales.</li><li><b>Compradores:</b> consumidor exigente y canal concentrado.</li><li><b>Rivalidad:</b> mercados que crecen poco, así que se compite por participación.</li></ul></div>
+  </div>
+</div>
+</section>
+
+<!-- SEÑALES -->
+<section class="sec" id="senales">
+<div class="wrap">
+  <span class="eyebrow" data-i18n="sgEyebrow">Señales a vigilar</span>
+  <h2 data-i18n="sgTitle">El calendario de 2027</h2>
+  <p class="lead" data-i18n="sgLead">Fechas que pueden mover el escenario. Ponlas en tu agenda de revisión estratégica.</p>
+  <div class="timeline" id="timeline"></div>
+</div>
+</section>
+
+<!-- FUENTES -->
+<section class="sec gray" id="fuentes">
+<div class="wrap">
+  <span class="eyebrow" data-i18n="srcEyebrow">Fuentes y método</span>
+  <h2 data-i18n="srcTitle">De dónde salen los datos</h2>
+  <p class="lead" data-i18n="srcLead">Datos públicos disponibles al 28 de diciembre de 2026. Los pronósticos cambian: verifica las cifras con la fuente original antes de tomar decisiones de inversión. Los puntajes, escenarios y probabilidades son juicio experto de Distilled Innovation.</p>
+  <div class="src-count" id="src-count"></div>
+  <ol class="sources" id="sources"></ol>
+</div>
+</section>
+
+<!-- DESCARGA -->
+<section class="sec dl-sec" id="descargar">
+<div class="wrap dl-wrap">
+  <div>
+    <span class="eyebrow" data-i18n="dlEyebrow">Llévatelo</span>
+    <h2 data-i18n="dlTitle">Descarga el reporte en PDF</h2>
+    <p class="lead" data-i18n="dlLead">Una edición diseñada para leer, imprimir y compartir con tu junta o tu equipo: portada, resumen ejecutivo, las 17 tendencias con sus fuentes, escenarios, rutas y plan 30·60·90.</p>
+    <div class="cta"><a class="btn yellow" id="pdf-btn" href="assets/pdf/Distilled-Tendencias-2027-ES.pdf" download>⬇ <span data-i18n="dlBtn">Descargar PDF</span></a><a class="btn teal" id="pdf-alt" href="assets/pdf/Distilled-Trends-2027-EN.pdf" download data-i18n="dlAlt">English version</a></div>
+  </div>
+  <div class="dl-mock"><img src="assets/pdf/cover-es.jpg" alt="" id="pdf-cover" loading="lazy"></div>
+</div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <img src="assets/brand/logo-white.png" alt="Distilled Innovation®">
+    <p data-i18n="footTag">Tus aliados estratégicos para el crecimiento sostenible de tus negocios.</p>
+    <a href="https://distilledinnovation.co">distilledinnovation.co</a>
+  </div>
+  <svg class="wave top" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C240,110 480,10 720,60 C960,110 1200,10 1440,60 L1440,0 L0,0 Z" fill="#FFFFFF"/></svg>
+</footer>
+
+</main>
+
+<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/scenes.js"></script>
+<script type="module" src="assets/prompts.js"></script>
+</body>
+</html>
