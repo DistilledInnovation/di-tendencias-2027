@@ -34,7 +34,7 @@ const EN = {
   metAnat: 'Anatomy of each trend', tab1: 'Concept', tab2: 'Impact', tab3: 'How to navigate it', tab4: 'Real examples', tab5: 'Where it is strongest',
   anat1: 'What it is and how it shows up at each level', anat2: 'How it affects you, positively and negatively', anat3: 'Seize the opportunity or mitigate the risk', anat4: 'Concrete cases, prioritising LatAm and Colombia', anat5: 'Geographic intensity from 1 to 5',
   metNote: 'Scores (impact, urgency, maturity and geographic intensity, 1 to 5) are the <b>Distilled Index</b>: expert judgment built from the cited sources, not a statistical measurement.',
-  conEyebrow: '3D visualisation', conTitle: 'The 2027 trend constellation', conLead: 'Each sphere is a trend, placed by <b>impact</b> (width), <b>urgency</b> (height) and <b>maturity</b> (depth). Drag to rotate, scroll to zoom and click a sphere to jump to its analysis.',
+  conEyebrow: '3D visualisation', conTitle: 'The 2027 trend constellation', conLead: 'Each sphere is a trend, placed by <b>impact</b> (width), <b>urgency</b> (height) and <b>maturity</b> (depth). Drag to rotate, scroll to zoom and click (or tap) a sphere to jump to its analysis.',
   geoEyebrow: 'Intensity map', geoTitle: 'Where each trend is strongest', geoLead: 'Pick a trend in the table and the globe shows its intensity by region. Taller columns show where the trend is already shaping the market.', geoNote: '1 = weak signal · 5 = dominant trend. Distilled Index.',
   colEyebrow: 'Colombia zoom', colTitle: 'Colombia enters 2027 at half speed', colLead: 'Growth near 2%, slowly easing inflation, rates at 12.5%, a deep fiscal adjustment and El Niño at its critical point. At the same time: record remittances, mass instant payments and a growing experience economy.',
   chGrowth: 'GDP growth 2026 → 2027 (%)', chRates: 'Expensive money: rates and inflation (%)', chFx: 'Colombia\'s foreign-currency inflows in 2025 (US$ million)', chBreb: 'Bre-B: cumulative transactions (million)', chAi: 'AI adoption in Colombia (% of companies)', chFmcg: 'LatAm FMCG 2026: spending vs volume (%)',
@@ -209,12 +209,14 @@ function renderSources() {
 
 /* ---------- Gráficas ---------- */
 const charts = {};
+const wrapLbl = (t, n = innerWidth < 700 ? 16 : 40) => { const w = String(t).split(' '), out = ['']; w.forEach(x => { if ((out[out.length - 1] + ' ' + x).trim().length > n) out.push(x); else out[out.length - 1] = (out[out.length - 1] + ' ' + x).trim(); }); return out.length > 1 ? out : out[0]; };
 function mk(id, cfg) { const el = document.getElementById(id); if (!el || !window.Chart) return; charts[id]?.destroy(); charts[id] = new Chart(el, cfg); }
 let growthSrc = 'imf';
 function renderCharts() {
   if (!window.Chart) return;
   Chart.defaults.font.family = "'Montserrat', sans-serif"; Chart.defaults.font.size = 12; Chart.defaults.color = '#33474e';
   Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  if (innerWidth < 700) { Chart.defaults.font.size = 11; Chart.defaults.scales.category = Chart.defaults.scales.category || {}; }
   const fmt = (v) => lang === 'en' ? v : String(v).replace('.', ',');
   const g = DATA.growth[growthSrc];
   mk('ch-growth', { type: 'bar', data: { labels: [U('world'), U('latam'), U('col')], datasets: [
@@ -223,7 +225,7 @@ function renderCharts() {
     options: { maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 4, ticks: { callback: fmt } } }, plugins: { tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw)}%` } } } } });
   $('#growth-src').innerHTML = (growthSrc === 'imf' ? 'FMI · WEO oct. 2026 ' + cites(['s1', 's2']) : 'CEPAL · Balance Preliminar dic. 2026 ' + cites(['s3', 's55']) + ` · ${U('cepalNo')}`);
   mk('ch-rates', { type: 'bar', data: { labels: DATA.rates.map(r => T(r.k)), datasets: [{ data: DATA.rates.map(r => r.v), backgroundColor: ['#469DE6', '#0F3B49', '#FECB28', '#f2d36b', '#00c9a1'], borderRadius: 6 }] },
-    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => fmt(c.raw) + '%' } } }, scales: { x: { beginAtZero: true, ticks: { callback: fmt } } } } });
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => fmt(c.raw) + '%' } } }, scales: { x: { beginAtZero: true, ticks: { callback: fmt } }, y: { ticks: { callback(v) { return wrapLbl(this.getLabelForValue(v)); } } } } } });
   mk('ch-fx', { type: 'bar', data: { labels: DATA.fx2025.map(r => T(r.k)), datasets: [{ data: DATA.fx2025.map(r => r.v), backgroundColor: ['#00c9a1', '#0F3B49', '#469DE6', '#9fb3ba'], borderRadius: 6 }] },
     options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => 'US$ ' + c.raw.toLocaleString(lang === 'en' ? 'en-US' : 'es-CO') + ' M' } } }, scales: { y: { beginAtZero: true } } } });
   mk('ch-breb', { type: 'line', data: { labels: DATA.breb.labels, datasets: [{ label: U('tx'), data: DATA.breb.tx, borderColor: '#0F3B49', backgroundColor: 'rgba(0,255,204,.25)', fill: true, tension: .35, pointRadius: 5, pointBackgroundColor: '#00c9a1' }] },

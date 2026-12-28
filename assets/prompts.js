@@ -255,7 +255,7 @@ const promptFor = (i) => i === 'm' ? build(MASTER[lang()]) : build(STEPS[i].p[la
 function renderCtx() {
   const x = X();
   $('#pr-ctx').innerHTML = Object.keys(x.f).map(k => k === 'size'
-    ? `<label>${x.f[k]}<select data-c="size"><option value=""></option>${x.sizes.map(s => `<option ${ctx.size === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>`
+    ? `<label>${x.f[k]}<select data-c="size"><option value="">${window.__lang === "en" ? "Choose…" : "Elige…"}</option>${x.sizes.map(s => `<option ${ctx.size === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>`
     : `<label class="${k === 'challenge' || k === 'clients' ? 'wide' : ''}">${x.f[k]}<input data-c="${k}" value="${(ctx[k] || '').replace(/"/g, '&quot;')}" placeholder="${x.ph[k]}"></label>`).join('');
 }
 function renderPick() {

@@ -410,3 +410,21 @@ ol.sources .int{font-size:10.5px;font-weight:800;background:rgba(254,203,40,.3);
 @media (max-width:1100px){.pr-grid,.dl-wrap{grid-template-columns:1fr}}
 @media (max-width:860px){.pr-ctx,.pr-meta{grid-template-columns:1fr}.pr-stepper{grid-template-columns:repeat(5,minmax(0,1fr))}.pr-stepper button{font-size:0}.pr-stepper button span{font-size:18px}}
 @media (max-width:860px){.lang-float{display:flex;bottom:14px;right:14px}.lang-float .lang{display:none}}
+/* QA móvil */
+.grid>*,.routes-grid>*,.geo-grid>*,.control>*,.const-wrap>*,.pr-grid>*,.dl-wrap>*{min-width:0}
+canvas{max-width:100%}
+@media (max-width:860px){
+  .funnel .lv{flex-wrap:wrap;gap:4px 12px;padding:14px 16px}
+  .funnel .lv small{flex:1 1 100%}
+}
+.dcase .db,.dcase .db p,.dcase .db div{color:#1f3640}
+@media (max-width:860px){
+  .dq{grid-template-columns:1fr;gap:8px}
+  .heat td.tn{white-space:normal;min-width:130px;max-width:150px;font-size:11px;line-height:1.25;position:sticky;left:0;z-index:1}
+  .heat th:first-child{position:sticky;left:0;z-index:2}
+  .src-count{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .src-count div{padding:12px}
+  .src-count b{font-size:1.4rem}
+  .tabs{padding:0 16px;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  #scene-hero{opacity:.45}
+}

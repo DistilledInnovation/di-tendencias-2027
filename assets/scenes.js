@@ -10,7 +10,7 @@ const T = (o) => o[lang()];
 const FC = Object.fromEntries(FORCES.map(f => [f.id, f.color]));
 
 /* Fábrica de escenas: tamaño responsivo y render solo cuando la escena es visible */
-function stage(canvas, { fov = 45, z = 10, alpha = true } = {}) {
+function stage(canvas, { fov = 45, z = 10, alpha = true, fit = false } = {}) {
   if (!canvas) return null;
   const host = canvas.parentElement;
   if (!hasGL) { const d = document.createElement('div'); d.className = 'nogl'; d.textContent = lang() === 'en' ? '3D view not available in this browser.' : 'La vista 3D no está disponible en este navegador.'; host.appendChild(d); return null; }
@@ -20,7 +20,7 @@ function stage(canvas, { fov = 45, z = 10, alpha = true } = {}) {
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.1, 200);
   camera.position.z = z;
   const S = { renderer, scene, camera, canvas, host, visible: false, tick: null };
-  const resize = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const resize = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camera.aspect = w / h; if (fit) camera.fov = w < h ? 2 * Math.atan(Math.tan(fov * Math.PI / 360) / (w / h)) * 180 / Math.PI : fov; camera.updateProjectionMatrix(); };
   new ResizeObserver(resize).observe(host); resize();
   new IntersectionObserver(([e]) => { S.visible = e.isIntersecting; }, { threshold: 0.01 }).observe(host);
   const clock = new THREE.Clock();
@@ -68,9 +68,9 @@ const glow = (color, size = 64) => {
 
 /* ---------- 2 · Constelación: impacto × urgencia × madurez ---------- */
 (function constellation() {
-  const S = stage(document.getElementById('scene-const'), { z: 13, fov: 50 }); if (!S) return;
+  const S = stage(document.getElementById('scene-const'), { z: 13, fov: 50, fit: true }); if (!S) return;
   const { scene, camera, renderer, canvas } = S;
-  const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.6; controls.minDistance = 6; controls.maxDistance = 24;
+  const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.6; controls.minDistance = 6; controls.maxDistance = 24; if (matchMedia('(pointer:coarse)').matches) { controls.enabled = false; canvas.style.touchAction = 'pan-y'; } 
   camera.position.set(7, 4, 10);
   scene.add(new THREE.AmbientLight(0xffffff, 0.8)); const dl = new THREE.DirectionalLight(0xffffff, 1); dl.position.set(4, 8, 6); scene.add(dl);
   const map = (v) => (v - 3.5) * 3.2; // escala 1–5 centrada
